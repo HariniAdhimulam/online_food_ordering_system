@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Food Corner - Online Food Ordering System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Food Corner</h1>
+    <p>Online Food Ordering System</p>
+  </header>
+
+  <main>
+    <section id="menu-section">
+      <h2>Menu</h2>
+      <div class="filters">
+        <input type="search" id="search" placeholder="Search food items">
+        <select id="category">
+          <option value="All">All categories</option>
+          <option>Burgers</option>
+          <option>Sides</option>
+          <option>Pizza</option>
+          <option>Drinks</option>
+        </select>
+      </div>
+      <div id="menu" class="menu-grid"></div>
+    </section>
+
+    <aside id="cart-section">
+      <h2>Your cart</h2>
+      <ul id="cart-items"></ul>
+      <p id="empty-msg">Your cart is empty. Add an item from the menu.</p>
+
+      <table id="summary">
+        <tr><td>Item Total</td><td id="item-total">₹0</td></tr>
+        <tr><td>Delivery Charges</td><td id="delivery">₹0</td></tr>
+        <tr><td>Discount</td><td id="discount">₹0</td></tr>
+        <tr class="grand"><td>Grand Total</td><td id="grand-total">₹0</td></tr>
+      </table>
+
+      <label for="address">Delivery address</label>
+      <textarea id="address" rows="2" placeholder="House no, street, city"></textarea>
+
+      <label for="payment">Payment method</label>
+      <select id="payment">
+        <option>Cash on Delivery</option>
+        <option>UPI</option>
+        <option>Card</option>
+      </select>
+
+      <button id="place-order">Place order</button>
+      <p id="error" role="alert"></p>
+    </aside>
+  </main>
+
+  <section id="tracker" hidden>
+    <h2>Order <span id="order-id"></span></h2>
+    <ol id="status-flow"></ol>
+    <button id="next-status">Update status (restaurant / delivery)</button>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
